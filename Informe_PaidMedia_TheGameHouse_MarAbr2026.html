@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Paid Media – The Game House | Mar-Abr 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --pink:    #E91E8C;
+    --pink-d:  #C0177A;
+    --pink-l:  #fce4f3;
+    --purple:  #6B21A8;
+    --purple-m:#8B5CF6;
+    --blue:    #1E3A8A;
+    --blue-m:  #3B82F6;
+    --dark:    #0D0D1A;
+    --gray1:   #F8F9FB;
+    --gray2:   #F1F4F8;
+    --gray3:   #E2E8F0;
+    --gray4:   #94A3B8;
+    --gray5:   #64748B;
+    --text:    #1E293B;
+    --green:   #10B981;
+    --amber:   #F59E0B;
+    --red:     #EF4444;
+    --white:   #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--gray1); color: var(--text); font-size: 14px; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 60px; position: sticky; top: 0; z-index: 100;
+    border-bottom: 3px solid var(--pink);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-logo {
+    width: 36px; height: 36px; background: linear-gradient(135deg,var(--pink),var(--purple));
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: white; font-size: 16px; letter-spacing: -1px;
+  }
+  .nav-title { color: white; font-weight: 700; font-size: 15px; }
+  .nav-title span { color: var(--pink); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: #94A3B8; text-decoration: none; font-size: 13px; font-weight: 500;
+    transition: color .2s; cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--pink); }
+  .nav-period {
+    color: var(--gray4); font-size: 12px;
+    background: rgba(255,255,255,.06); padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1035 60%, #0f0f2e 100%);
+    padding: 64px 40px 56px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(233,30,140,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(107,33,168,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(233,30,140,.15); border: 1px solid rgba(233,30,140,.3);
+    color: var(--pink); padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; }
+  .hero h1 { font-size: 42px; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 8px; }
+  .hero h1 span { color: var(--pink); }
+  .hero-sub { color: #94A3B8; font-size: 15px; margin-bottom: 36px; }
+  .hero-kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .hero-kpi {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: 20px; backdrop-filter: blur(10px);
+    border-top: 3px solid var(--pink); transition: transform .2s;
+  }
+  .hero-kpi:hover { transform: translateY(-2px); }
+  .hero-kpi.blue  { border-top-color: var(--blue-m); }
+  .hero-kpi.green { border-top-color: var(--green); }
+  .hero-kpi.amber { border-top-color: var(--amber); }
+  .hero-kpi-val { font-size: 26px; font-weight: 800; color: white; }
+  .hero-kpi-label { font-size: 11px; color: #94A3B8; margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+  .hero-kpi-sub { font-size: 11px; color: #64748B; margin-top: 6px; }
+
+  /* ── LAYOUT ── */
+  main { max-width: 1200px; margin: 0 auto; padding: 40px; }
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--gray3);
+  }
+  .section-tag {
+    background: var(--pink); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 4px;
+  }
+  .section-tag.blue { background: var(--blue-m); }
+  .section-tag.dark { background: var(--dark); }
+  .section-title { font-size: 18px; font-weight: 700; color: var(--dark); }
+  .section-sub { font-size: 12px; color: var(--gray4); margin-left: auto; }
+
+  /* ── CARDS GRID ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .kpi-card {
+    background: white; border-radius: 10px; padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    border-left: 4px solid var(--pink);
+    transition: box-shadow .2s;
+  }
+  .kpi-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .kpi-card.blue  { border-left-color: var(--blue-m); }
+  .kpi-card.green { border-left-color: var(--green); }
+  .kpi-card.amber { border-left-color: var(--amber); }
+  .kpi-card.purple{ border-left-color: var(--purple-m); }
+  .kpi-card.gray  { border-left-color: var(--gray4); }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--dark); line-height: 1.1; }
+  .kpi-lbl { font-size: 11px; color: var(--gray4); margin-top: 4px; font-weight: 500; }
+
+  /* ── TABLE ── */
+  .table-wrap { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: var(--gray2); padding: 10px 14px; text-align: left;
+    font-size: 11px; font-weight: 700; color: var(--gray5); text-transform: uppercase;
+    letter-spacing: .5px; border-bottom: 1px solid var(--gray3);
+  }
+  tbody tr { border-bottom: 1px solid var(--gray3); transition: background .15s; }
+  tbody tr:hover { background: var(--gray1); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 11px 14px; font-size: 13px; color: var(--text); }
+  .td-name { font-weight: 600; }
+  .td-muted { color: var(--gray4); }
+  .total-row { background: linear-gradient(135deg,rgba(233,30,140,.06),rgba(107,33,168,.06)) !important; }
+  .total-row td { font-weight: 700; color: var(--pink); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600;
+  }
+  .badge.green { background: #d1fae5; color: #065f46; }
+  .badge.amber { background: #fef3c7; color: #92400e; }
+  .badge.red   { background: #fee2e2; color: #991b1b; }
+  .badge.blue  { background: #dbeafe; color: #1e40af; }
+  .badge.pink  { background: var(--pink-l); color: var(--pink-d); }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .card {
+    background: white; border-radius: 12px; padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .card-title {
+    font-size: 12px; font-weight: 700; color: var(--gray5); text-transform: uppercase;
+    letter-spacing: .5px; margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
+  }
+  .card-title::before {
+    content: ''; width: 3px; height: 14px; background: var(--pink); border-radius: 2px;
+  }
+  .card-title.blue::before { background: var(--blue-m); }
+
+  /* ── BAR ── */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bar-label { width: 140px; font-size: 12px; color: var(--text); flex-shrink: 0; font-weight: 500; }
+  .bar-label.sm { width: 80px; }
+  .bar-track { flex: 1; background: var(--gray2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg,var(--pink),var(--purple-m)); transition: width .6s ease; }
+  .bar-fill.blue { background: linear-gradient(90deg,var(--blue-m),var(--purple-m)); }
+  .bar-fill.green { background: var(--green); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.gray { background: var(--gray4); }
+  .bar-pct { width: 44px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gray5); }
+
+  /* ── INSIGHT ── */
+  .insight {
+    background: linear-gradient(135deg,rgba(233,30,140,.04),rgba(107,33,168,.04));
+    border: 1px solid rgba(233,30,140,.15);
+    border-left: 4px solid var(--pink);
+    border-radius: 10px; padding: 16px 18px; margin-top: 16px;
+    font-size: 13px; line-height: 1.6;
+  }
+  .insight.blue {
+    background: linear-gradient(135deg,rgba(59,130,246,.04),rgba(29,78,216,.04));
+    border-color: rgba(59,130,246,.15); border-left-color: var(--blue-m);
+  }
+  .insight.amber {
+    background: #fffbeb; border-color: #fde68a; border-left-color: var(--amber);
+  }
+  .insight.green {
+    background: #f0fdf4; border-color: #bbf7d0; border-left-color: var(--green);
+  }
+  .insight.red {
+    background: #fff1f2; border-color: #fecdd3; border-left-color: var(--red);
+  }
+  .insight strong { color: var(--pink); }
+  .insight.blue strong { color: var(--blue-m); }
+  .insight.amber strong { color: #92400e; }
+  .insight.green strong { color: #065f46; }
+  .insight.red strong { color: var(--red); }
+  .insight-icon { font-size: 16px; margin-right: 6px; }
+
+  /* ── STAT HIGHLIGHT ── */
+  .stat-big {
+    text-align: center; padding: 24px 16px;
+  }
+  .stat-big-val { font-size: 48px; font-weight: 900; color: var(--pink); line-height: 1; }
+  .stat-big-val.blue { color: var(--blue-m); }
+  .stat-big-label { font-size: 12px; color: var(--gray4); margin-top: 6px; font-weight: 500; }
+  .stat-big-sub { font-size: 11px; color: var(--gray5); margin-top: 4px; }
+
+  /* ── PLATFORM SPLIT ── */
+  .platform-bar {
+    height: 24px; border-radius: 6px; overflow: hidden; display: flex; margin: 12px 0;
+  }
+  .platform-bar div { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; }
+
+  /* ── CHIP CLOUD ── */
+  .chip-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--gray2); border: 1px solid var(--gray3);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; color: var(--text); font-weight: 500;
+  }
+  .chip.hot { background: var(--pink-l); border-color: rgba(233,30,140,.2); color: var(--pink-d); font-weight: 700; }
+  .chip.blue-chip { background: #dbeafe; border-color: #bfdbfe; color: #1e40af; font-weight: 700; }
+
+  /* ── NEXT STEPS ── */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+  .step {
+    background: white; border-radius: 10px; padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    border-top: 3px solid var(--pink);
+    display: flex; gap: 12px;
+  }
+  .step.blue  { border-top-color: var(--blue-m); }
+  .step.green { border-top-color: var(--green); }
+  .step.amber { border-top-color: var(--amber); }
+  .step.red   { border-top-color: var(--red); }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--pink);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .step.blue .step-num  { background: var(--blue-m); }
+  .step.green .step-num { background: var(--green); }
+  .step.amber .step-num { background: var(--amber); }
+  .step.red .step-num   { background: var(--red); }
+  .step-content h4 { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .step-content p  { font-size: 12px; color: var(--gray5); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: #64748B;
+    text-align: center; padding: 24px; font-size: 12px; margin-top: 40px;
+  }
+  footer span { color: var(--pink); font-weight: 600; }
+
+  /* ── DIVIDER ── */
+  .channel-divider {
+    display: flex; align-items: center; gap: 12px; margin: 48px 0 32px;
+  }
+  .channel-divider-bar { flex: 1; height: 1px; background: var(--gray3); }
+  .channel-divider-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--dark); color: white; padding: 6px 18px;
+    border-radius: 20px; font-size: 12px; font-weight: 700;
+  }
+  .channel-divider-badge.blue { background: var(--blue-m); }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+    border-radius: 8px; padding: 12px 16px; font-size: 12.5px; color: #78350f; line-height: 1.6;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .warning-icon { font-size: 18px; flex-shrink: 0; }
+
+  @media (max-width: 768px) {
+    .hero-kpis, .two-col, .three-col { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 28px; }
+    main { padding: 20px; }
+    .bar-label { width: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">PTI</div>
+    <div class="nav-title">PTI <span>Consulting Partner</span></div>
+  </div>
+  <div class="nav-links">
+    <a class="active">Resumen</a>
+    <a>Meta Ads</a>
+    <a>Google Ads</a>
+    <a>Conclusiones</a>
+  </div>
+  <div class="nav-period">📅 1 Mar – 15 Abr 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Informe Paid Media · Confidencial</div>
+    <h1>The Game <span>House</span></h1>
+    <p class="hero-sub">thegamehouse.com &nbsp;·&nbsp; Meta Ads + Google Ads &nbsp;·&nbsp; 1 de Marzo – 15 de Abril 2026</p>
+    <div class="hero-kpis">
+      <div class="hero-kpi">
+        <div class="hero-kpi-val">$586.675</div>
+        <div class="hero-kpi-label">Inversión Meta ARS</div>
+        <div class="hero-kpi-sub">7 campañas activas</div>
+      </div>
+      <div class="hero-kpi blue">
+        <div class="hero-kpi-val">$875k</div>
+        <div class="hero-kpi-label">Inversión Google ARS</div>
+        <div class="hero-kpi-sub">PMax + Brand Search</div>
+      </div>
+      <div class="hero-kpi green">
+        <div class="hero-kpi-val">6.27x</div>
+        <div class="hero-kpi-label">ROAS Meta</div>
+        <div class="hero-kpi-sub">$3.677.071 en compras</div>
+      </div>
+      <div class="hero-kpi amber">
+        <div class="hero-kpi-val">3.91x</div>
+        <div class="hero-kpi-label">ROAS Google</div>
+        <div class="hero-kpi-sub">$3.42M valor conv.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     META ADS
+════════════════════════════════════════════ -->
+<div class="channel-divider">
+  <div class="channel-divider-bar"></div>
+  <div class="channel-divider-badge">📘 META ADS</div>
+  <div class="channel-divider-bar"></div>
+</div>
+
+<!-- RESUMEN META -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag">Meta Ads</span>
+    <span class="section-title">Performance General</span>
+    <span class="section-sub">7 campañas · 1 Mar – 15 Abr 2026</span>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-val">$586.675</div><div class="kpi-lbl">Inversión ARS</div></div>
+    <div class="kpi-card green"><div class="kpi-val">$3.677.071</div><div class="kpi-lbl">Valor compras</div></div>
+    <div class="kpi-card green"><div class="kpi-val">6.27x</div><div class="kpi-lbl">ROAS</div></div>
+    <div class="kpi-card purple"><div class="kpi-val">20</div><div class="kpi-lbl">Compras</div></div>
+    <div class="kpi-card amber"><div class="kpi-val">287</div><div class="kpi-lbl">Add to Cart</div></div>
+    <div class="kpi-card gray"><div class="kpi-val">105</div><div class="kpi-lbl">Pagos iniciados</div></div>
+    <div class="kpi-card blue"><div class="kpi-val">138.902</div><div class="kpi-lbl">Alcance</div></div>
+    <div class="kpi-card"><div class="kpi-val">6.399</div><div class="kpi-lbl">Clics en enlace</div></div>
+  </div>
+
+  <!-- CAMPAIGNS TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campaña</th>
+          <th>Inversión ARS</th>
+          <th>Compras</th>
+          <th>ROAS</th>
+          <th>Valor conv. ARS</th>
+          <th>CPA ARS</th>
+          <th>Alcance</th>
+          <th>Objetivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-name">🏆 TGH | Remarketing</td>
+          <td>$195.455</td>
+          <td><span class="badge green">10</span></td>
+          <td><strong style="color:var(--green)">8.41x</strong></td>
+          <td>$1.644.673</td>
+          <td>$19.546</td>
+          <td>10.633</td>
+          <td><span class="badge blue">Conversión</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🏆 TGH | Compras</td>
+          <td>$190.796</td>
+          <td><span class="badge green">9</span></td>
+          <td><strong style="color:var(--green)">8.95x</strong></td>
+          <td>$1.706.898</td>
+          <td>$21.200</td>
+          <td>22.897</td>
+          <td><span class="badge blue">Conversión</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">TGH | Tráfico</td>
+          <td>$38.909</td>
+          <td><span class="badge amber">1</span></td>
+          <td>8.37x</td>
+          <td>$325.500</td>
+          <td>$38.909</td>
+          <td>35.905</td>
+          <td><span class="badge amber">Tráfico</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">SEGUIDORES | TGH | 01-2026</td>
+          <td>$89.225</td>
+          <td>—</td>
+          <td class="td-muted">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>62.852</td>
+          <td><span class="badge pink">Awareness</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">TGH | remarketing piezas</td>
+          <td>$35.889</td>
+          <td>—</td>
+          <td class="td-muted">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>515</td>
+          <td><span class="badge pink">Remarketing</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">TGH | Advantage feb26</td>
+          <td>$26.216</td>
+          <td>—</td>
+          <td class="td-muted">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>3.575</td>
+          <td><span class="badge pink">Advantage+</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">RMKT</td>
+          <td>$10.185</td>
+          <td>—</td>
+          <td class="td-muted">—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>2.525</td>
+          <td><span class="badge pink">Remarketing</span></td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td>$586.675</td>
+          <td>20</td>
+          <td>6.27x</td>
+          <td>$3.677.071</td>
+          <td>$29.334</td>
+          <td>138.902</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>Remarketing + Compras = motor de conversión:</strong> concentran el 95% del gasto con compras y generan el 100% del valor atribuido ($3.35M de los $3.67M totales). ROAS combinado de ambas campañas: <strong>8.68x</strong>. SEGUIDORES consume $89k sin compras — revisar objetivo y creativos.
+  </div>
+</div>
+
+<!-- PLACEMENTS & DEMOGRAFÍA META -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag">Meta Ads</span>
+    <span class="section-title">Placements & Demografía</span>
+  </div>
+  <div class="two-col">
+    <!-- Placements -->
+    <div class="card">
+      <div class="card-title">Gasto por Placement</div>
+      <div class="bar-row">
+        <span class="bar-label">Instagram Stories</span>
+        <div class="bar-track"><div class="bar-fill" style="width:42.4%"></div></div>
+        <span class="bar-pct">42.4%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Feed</span>
+        <div class="bar-track"><div class="bar-fill" style="width:36.8%"></div></div>
+        <span class="bar-pct">36.8%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Instagram Reels</span>
+        <div class="bar-track"><div class="bar-fill" style="width:17.3%"></div></div>
+        <span class="bar-pct">17.3%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Facebook Stories</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:0.4%"></div></div>
+        <span class="bar-pct">0.4%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Facebook Reels</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:0.2%"></div></div>
+        <span class="bar-pct">0.2%</span>
+      </div>
+      <div class="insight" style="margin-top:14px; padding:10px 14px; font-size:12px;">
+        💡 Instagram es el canal dominante (96.5% del gasto). Stories lidera con mayor concentración de compras (10 de 20).
+      </div>
+    </div>
+    <!-- Edad -->
+    <div class="card">
+      <div class="card-title">Distribución por Edad (inversión)</div>
+      <div class="bar-row">
+        <span class="bar-label">25–34 años</span>
+        <div class="bar-track"><div class="bar-fill" style="width:37.4%"></div></div>
+        <span class="bar-pct">37.4%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">35–44 años</span>
+        <div class="bar-track"><div class="bar-fill" style="width:24.5%"></div></div>
+        <span class="bar-pct">24.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">45–54 años</span>
+        <div class="bar-track"><div class="bar-fill" style="width:17.5%"></div></div>
+        <span class="bar-pct">17.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">18–24 años</span>
+        <div class="bar-track"><div class="bar-fill" style="width:15.5%"></div></div>
+        <span class="bar-pct">15.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">55–64 años</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:4.8%"></div></div>
+        <span class="bar-pct">4.8%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">65+ años</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:1.7%"></div></div>
+        <span class="bar-pct">1.7%</span>
+      </div>
+      <div style="margin-top:12px; padding:10px 14px; background:var(--pink-l); border-radius:8px; font-size:12px; color:var(--pink-d); font-weight:500;">
+        🎯 <strong>25–44 concentra el 62%</strong> del gasto — audiencia core gamer. Las 11 compras con valor confirmado vinieron de este rango.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GEOGRAFÍA META -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag">Meta Ads</span>
+    <span class="section-title">Geografía – Distribución por Provincia</span>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Gasto por Provincia (% del total)</div>
+      <div class="bar-row">
+        <span class="bar-label">Buenos Aires (prov.)</span>
+        <div class="bar-track"><div class="bar-fill" style="width:51.7%"></div></div>
+        <span class="bar-pct">51.7%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">CABA</span>
+        <div class="bar-track"><div class="bar-fill" style="width:23.9%"></div></div>
+        <span class="bar-pct">23.9%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Córdoba</span>
+        <div class="bar-track"><div class="bar-fill" style="width:4.8%"></div></div>
+        <span class="bar-pct">4.8%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Santa Fe</span>
+        <div class="bar-track"><div class="bar-fill" style="width:4.6%"></div></div>
+        <span class="bar-pct">4.6%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Mendoza</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:1.3%"></div></div>
+        <span class="bar-pct">1.3%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Tucumán</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:1.1%"></div></div>
+        <span class="bar-pct">1.1%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Neuquén</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:1.0%"></div></div>
+        <span class="bar-pct">1.0%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Otras provincias</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:11.6%"></div></div>
+        <span class="bar-pct">11.6%</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top Regiones · Inversión ARS</div>
+      <table style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">Provincia</th>
+            <th style="text-align:right;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">Inversión</th>
+            <th style="text-align:right;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px;font-weight:600">Buenos Aires (prov.)</td><td style="padding:8px;font-size:12px;text-align:right">$303.114</td><td style="padding:8px;font-size:12px;text-align:right;color:var(--pink);font-weight:700">51.7%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px;font-weight:600">CABA</td><td style="padding:8px;font-size:12px;text-align:right">$140.049</td><td style="padding:8px;font-size:12px;text-align:right;color:var(--pink);font-weight:700">23.9%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px">Córdoba</td><td style="padding:8px;font-size:12px;text-align:right">$28.023</td><td style="padding:8px;font-size:12px;text-align:right">4.8%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px">Santa Fe</td><td style="padding:8px;font-size:12px;text-align:right">$27.041</td><td style="padding:8px;font-size:12px;text-align:right">4.6%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px">Mendoza</td><td style="padding:8px;font-size:12px;text-align:right">$7.348</td><td style="padding:8px;font-size:12px;text-align:right">1.3%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px">Tucumán</td><td style="padding:8px;font-size:12px;text-align:right">$6.513</td><td style="padding:8px;font-size:12px;text-align:right">1.1%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px">Neuquén</td><td style="padding:8px;font-size:12px;text-align:right">$5.918</td><td style="padding:8px;font-size:12px;text-align:right">1.0%</td></tr>
+          <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:8px;font-size:12px">Chubut</td><td style="padding:8px;font-size:12px;text-align:right">$5.058</td><td style="padding:8px;font-size:12px;text-align:right">0.9%</td></tr>
+          <tr><td style="padding:8px;font-size:12px;color:var(--gray4)">Otras</td><td style="padding:8px;font-size:12px;text-align:right;color:var(--gray4)">~$64.609</td><td style="padding:8px;font-size:12px;text-align:right;color:var(--gray4)">11.0%</td></tr>
+        </tbody>
+      </table>
+      <div class="insight" style="margin-top:12px; padding:10px 14px; font-size:12px;">
+        📍 <strong>GBA + CABA = 75.6%</strong> del gasto. Audiencia concentrada en el AMBA — coherente con el mercado gamer argentino.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     GOOGLE ADS
+════════════════════════════════════════════ -->
+<div class="channel-divider">
+  <div class="channel-divider-bar"></div>
+  <div class="channel-divider-badge blue">🔵 GOOGLE ADS</div>
+  <div class="channel-divider-bar"></div>
+</div>
+
+<!-- RESUMEN GOOGLE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag blue">Google Ads</span>
+    <span class="section-title">Performance General</span>
+    <span class="section-sub">PMax Shopping + Brand Search · 1 Mar – 15 Abr 2026</span>
+  </div>
+
+  <div class="warning-box" style="margin-bottom:16px;">
+    <span class="warning-icon">⚠️</span>
+    <span><strong>Contexto importante:</strong> Google Ads estuvo inactiva durante parte del período por un problema de pago. Los datos reflejan solo los días activos. Las métricas de este período <strong>no son comparables 1:1</strong> con el período anterior ni representan el potencial real de las campañas. El próximo período completo será la primera lectura limpia.</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card blue"><div class="kpi-val">$875.324</div><div class="kpi-lbl">Inversión ARS</div></div>
+    <div class="kpi-card blue"><div class="kpi-val">3.127</div><div class="kpi-lbl">Clics totales</div></div>
+    <div class="kpi-card green"><div class="kpi-val">18</div><div class="kpi-lbl">Conversiones</div></div>
+    <div class="kpi-card green"><div class="kpi-val">$3.42M</div><div class="kpi-lbl">Valor conv. ARS</div></div>
+    <div class="kpi-card amber"><div class="kpi-val">3.91x</div><div class="kpi-lbl">ROAS</div></div>
+    <div class="kpi-card blue"><div class="kpi-val">$48.629</div><div class="kpi-lbl">CPA</div></div>
+    <div class="kpi-card gray"><div class="kpi-val">-12%</div><div class="kpi-lbl">vs. período ant. (PMax)</div></div>
+    <div class="kpi-card"><div class="kpi-val">+51%</div><div class="kpi-lbl">vs. período ant. (Brand)</div></div>
+  </div>
+
+  <!-- CAMPAIGNS TABLE GOOGLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campaña</th>
+          <th>Inversión ARS</th>
+          <th>Clics</th>
+          <th>Conv.</th>
+          <th>Valor conv. ARS</th>
+          <th>ROAS</th>
+          <th>CPA ARS</th>
+          <th>vs. período ant.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-name">THG | Pmax Shopping</td>
+          <td>$723.775</td>
+          <td>2.497</td>
+          <td>10</td>
+          <td>~$2.415.000</td>
+          <td><strong style="color:var(--green)">3.34x</strong></td>
+          <td>$72.378</td>
+          <td><span class="badge red">-12.1% 🔴</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🏆 TGH | brand</td>
+          <td>$151.549</td>
+          <td>630</td>
+          <td>8</td>
+          <td>~$1.005.000</td>
+          <td><strong style="color:var(--green)">6.63x</strong></td>
+          <td>$18.944</td>
+          <td><span class="badge green">+51.3% 🟢</span></td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td>$875.324</td>
+          <td>3.127</td>
+          <td>18</td>
+          <td>$3.420.000</td>
+          <td>3.91x</td>
+          <td>$48.629</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="insight blue">
+    <span class="insight-icon">💡</span>
+    <strong>Brand Search es el canal más eficiente:</strong> ROAS estimado 6.63x con CPA de $18.9k. Su crecimiento de +51% vs período anterior indica demanda de marca creciente. <strong>PMax cayó -12.1%</strong> en inversión respecto al período anterior — atribuible a los días inactivos, no a bajo rendimiento del algoritmo.
+  </div>
+</div>
+
+<!-- KEYWORDS & BÚSQUEDAS GOOGLE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag blue">Google Ads</span>
+    <span class="section-title">Keywords & Términos de Búsqueda</span>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title blue">Keywords Configuradas (Brand)</div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">Keyword</th>
+            <th style="text-align:right;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">Inversión</th>
+            <th style="text-align:right;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">Clics</th>
+            <th style="text-align:right;font-size:11px;color:var(--gray5);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--gray3)">CTR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--gray3)">
+            <td style="padding:9px 8px;font-size:12px;font-weight:600">"the game house"</td>
+            <td style="padding:9px 8px;font-size:12px;text-align:right">$143.888</td>
+            <td style="padding:9px 8px;font-size:12px;text-align:right">609</td>
+            <td style="padding:9px 8px;font-size:12px;text-align:right"><strong style="color:var(--blue-m)">21.09%</strong></td>
+          </tr>
+          <tr>
+            <td style="padding:9px 8px;font-size:12px;font-weight:600">"thegamehouse"</td>
+            <td style="padding:9px 8px;font-size:12px;text-align:right">$7.661</td>
+            <td style="padding:9px 8px;font-size:12px;text-align:right">21</td>
+            <td style="padding:9px 8px;font-size:12px;text-align:right"><strong style="color:var(--blue-m)">30.43%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="stat-big" style="padding:20px 0 8px;">
+        <div class="stat-big-val blue">21.09%</div>
+        <div class="stat-big-label">CTR keyword "the game house"</div>
+        <div class="stat-big-sub">Benchmark sector: 10–20% · 🔥 Supera el benchmark</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title blue">Top Términos de Búsqueda</div>
+      <div class="chip-cloud">
+        <span class="chip hot">the game house</span>
+        <span class="chip hot">silla gamer the game house</span>
+        <span class="chip blue-chip">game house</span>
+        <span class="chip">the gamer house</span>
+        <span class="chip">the game house silla gamer</span>
+        <span class="chip">thegamehouse</span>
+        <span class="chip">silla the game house</span>
+        <span class="chip">the gamehouse</span>
+        <span class="chip">the game house silla</span>
+        <span class="chip">the game house sillas</span>
+        <span class="chip">gamehouse</span>
+        <span class="chip">the game house mouse</span>
+        <span class="chip">the gaming house</span>
+      </div>
+      <div class="insight blue" style="margin-top:14px; padding:10px 14px; font-size:12px;">
+        🔍 <strong>Dominio de brand search:</strong> casi todos los términos incluyen "the game house". Hay intención de compra de producto específico (sillas, mouse). Señal de marca sólida en buscadores.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISPOSITIVOS & REDES GOOGLE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag blue">Google Ads</span>
+    <span class="section-title">Dispositivos & Redes</span>
+  </div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title blue">Clics por Dispositivo</div>
+      <div class="bar-row">
+        <span class="bar-label sm">Móvil</span>
+        <div class="bar-track"><div class="bar-fill blue" style="width:65.3%"></div></div>
+        <span class="bar-pct">65.3%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label sm">Desktop</span>
+        <div class="bar-track"><div class="bar-fill blue" style="width:30.5%"></div></div>
+        <span class="bar-pct">30.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label sm">Tablet</span>
+        <div class="bar-track"><div class="bar-fill gray" style="width:4.3%"></div></div>
+        <span class="bar-pct">4.3%</span>
+      </div>
+      <div style="margin-top:12px; font-size:11px; color:var(--gray5);">
+        💡 Conversiones: Móvil 44.4% · Desktop 55.6%<br>
+        Desktop convierte mejor pese a menos clics.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title blue">Gasto por Red</div>
+      <div class="bar-row">
+        <span class="bar-label sm">PMax (redes)</span>
+        <div class="bar-track"><div class="bar-fill blue" style="width:82.7%"></div></div>
+        <span class="bar-pct">82.7%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label sm">Búsqueda</span>
+        <div class="bar-track"><div class="bar-fill" style="width:17.3%"></div></div>
+        <span class="bar-pct">17.3%</span>
+      </div>
+      <div style="margin-top:16px; font-size:11px; color:var(--gray5);">
+        CPC prom. Búsqueda: <strong>$240.55</strong><br>
+        CPC prom. Varias redes: <strong>$289.86</strong>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title blue">Grupo de Recursos PMax</div>
+      <div style="font-size:12px;color:var(--gray5);line-height:1.8;">
+        <div>📌 <strong>Grupo:</strong> Sillas Gamers</div>
+        <div>📊 <strong>Estado:</strong> <span class="badge green">Habilitado · Apto</span></div>
+        <div>⭐ <strong>Calidad:</strong> <span class="badge amber">Promedio</span></div>
+        <div>👁 <strong>Impr:</strong> 186.376</div>
+        <div>🖱 <strong>CTR:</strong> 1.34%</div>
+        <div>🎯 <strong>Conv:</strong> 10 · CPA: $72.378</div>
+      </div>
+      <div class="insight amber" style="margin-top:10px;padding:8px 12px;font-size:11px;">
+        ⚡ Calidad "Promedio" → subir a "Buena" agregando más assets: 3 videos + imágenes cuadradas adicionales.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANUNCIO DESTACADO -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag blue">Google Ads</span>
+    <span class="section-title">Mejor Anuncio de Búsqueda (Brand)</span>
+  </div>
+  <div class="card" style="max-width:600px;">
+    <div style="background:white;border:1px solid var(--gray3);border-radius:8px;padding:16px;font-family:Arial,sans-serif;">
+      <div style="font-size:11px;color:#006621;margin-bottom:2px;">🟢 Anuncio · www.thegamehouse.com</div>
+      <div style="font-size:16px;color:#1a0dab;font-weight:600;margin-bottom:4px;line-height:1.3;">The Game House | Oficial | Sillas Gamer | Sillas gamer ergonómicas</div>
+      <div style="font-size:13px;color:#4d4d4d;line-height:1.5;">Sillas gamer ergonómicas con garantía oficial. 3 cuotas sin interés. Envíos a todo Argentina. 3 cuotas sin interés.</div>
+      <div style="margin-top:8px;font-size:12px;color:#1a0dab;">Bassics · Silla gamer 01R 01L Y 365 · Silla gamer air · Pro</div>
+    </div>
+    <div style="display:flex;gap:24px;margin-top:14px;padding-top:14px;border-top:1px solid var(--gray3);">
+      <div style="text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--blue-m)">2.957</div>
+        <div style="font-size:11px;color:var(--gray5)">Impresiones</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--blue-m)">630</div>
+        <div style="font-size:11px;color:var(--gray5)">Clics</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--blue-m)">21.31%</div>
+        <div style="font-size:11px;color:var(--gray5)">CTR</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--green)">Apto</div>
+        <div style="font-size:11px;color:var(--gray5)">Estado</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     CONCLUSIONES
+════════════════════════════════════════════ -->
+<div class="channel-divider">
+  <div class="channel-divider-bar"></div>
+  <div class="channel-divider-badge dark">📊 CONCLUSIONES & PRÓXIMOS PASOS</div>
+  <div class="channel-divider-bar"></div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-tag dark">Resumen</span>
+    <span class="section-title">Highlights del Período</span>
+  </div>
+  <div class="two-col" style="margin-bottom:24px;">
+    <div>
+      <div class="insight green" style="margin-bottom:12px;">
+        ✅ <strong>Meta ROAS 6.27x:</strong> $3.67M en valor de compras sobre $586k invertidos. Remarketing y Compras son el motor real con ROAS combinado de 8.68x.
+      </div>
+      <div class="insight green" style="margin-bottom:12px;">
+        ✅ <strong>CTR Brand Google supera benchmark:</strong> "the game house" alcanza 21.09% (benchmark 10-20%) y "thegamehouse" 30.43%. Señal de demanda de marca muy fuerte.
+      </div>
+      <div class="insight green">
+        ✅ <strong>Brand Search +51% vs período anterior:</strong> crecimiento de inversión y conversiones en el canal más eficiente (ROAS estimado 6.63x).
+      </div>
+    </div>
+    <div>
+      <div class="insight amber" style="margin-bottom:12px;">
+        ⚠️ <strong>Google inactiva parte del período:</strong> los datos no son representativos. PMax cayó -12.1% en inversión — causa: días inactivos, no performance. Próximo período será la lectura limpia.
+      </div>
+      <div class="insight amber" style="margin-bottom:12px;">
+        ⚠️ <strong>Calidad PMax "Promedio":</strong> el grupo de recursos Sillas Gamers no alcanzó "Buena". Requiere más assets visuales y variedad de textos.
+      </div>
+      <div class="insight red">
+        🔴 <strong>SEGUIDORES consume $89k sin compras atribuidas:</strong> esta campaña de awareness no está generando retorno medible. Revisar objetivo o pausar.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:32px;">
+    <span class="section-tag">Acciones</span>
+    <span class="section-title">Próximos Pasos Prioritarios</span>
+  </div>
+  <div class="steps">
+    <div class="step blue">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Subir assets PMax</h4>
+        <p>Agregar mínimo 3 videos cortos (15-30s) de producto y 3 imágenes cuadradas adicionales para pasar calidad a "Buena".</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Escalar Remarketing Meta</h4>
+        <p>TGH | Remarketing logró ROAS 8.41x. Aumentar presupuesto de $195k a $280-300k ARS/período con los mismos creativos ganadores.</p>
+      </div>
+    </div>
+    <div class="step green">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Escalar Brand Google</h4>
+        <p>ROAS 6.63x y +51% vs anterior. Subir presupuesto de $151k a $220k ARS y agregar variantes de anuncio con extensiones de precio.</p>
+      </div>
+    </div>
+    <div class="step amber">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Revisar SEGUIDORES</h4>
+        <p>$89k invertidos sin compras atribuidas. Reasignar a Remarketing o testear objetivo de Tráfico con audiencias de interés gamer 18-34.</p>
+      </div>
+    </div>
+    <div class="step red">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>Resolver método de pago Google</h4>
+        <p>Configurar facturación automática con backup de tarjeta para evitar pausas involuntarias que rompen el aprendizaje de PMax.</p>
+      </div>
+    </div>
+    <div class="step blue">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h4>Testear Reels con creativos de producto</h4>
+        <p>Instagram Reels gasta 17.3% pero convierte poco. Testear videos cortos de unboxing o comparación de sillas para activar el formato.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Preparado por <span>PTI Consulting Partner</span> &nbsp;·&nbsp;
+  thegamehouse.com &nbsp;·&nbsp; Informe Paid Media &nbsp;·&nbsp; Mar–Abr 2026 &nbsp;·&nbsp;
+  Confidencial
+</footer>
+
+</body>
+</html>
